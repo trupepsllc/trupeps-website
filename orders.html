@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Placed Orders – TruPeps</title>
+  <meta name="description" content="View your premium peptide order history and shipping status on the TruPeps (TruPeps) laboratory ledger." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2.2" />
+  <style>
+    /* Premium standalone adjustments for page mode */
+    body {
+      background-color: var(--dark);
+      color: var(--text);
+      overflow-y: auto !important; /* Ensure main body scrolls naturally */
+    }
+    .orders-view-container {
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span class="announcement-message">🧪 ORDERS OVER $100 INCLUDE FREE SHIPPING · 3RD-PARTY TESTED 99%+ PURITY · FAST DISPATCH · &nbsp;</span>
+      <span class="announcement-message">🧪 ORDERS OVER $100 INCLUDE FREE SHIPPING · 3RD-PARTY TESTED 99%+ PURITY · FAST DISPATCH · &nbsp;</span>
+      <span class="announcement-message">🧪 ORDERS OVER $100 INCLUDE FREE SHIPPING · 3RD-PARTY TESTED 99%+ PURITY · FAST DISPATCH · &nbsp;</span>
+      <span class="announcement-message">🧪 ORDERS OVER $100 INCLUDE FREE SHIPPING · 3RD-PARTY TESTED 99%+ PURITY · FAST DISPATCH · &nbsp;</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png?v=6" alt="TruPeps Logo" class="nav-logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li class="mobile-search-item">
+          <div class="mobile-search-wrap">
+            <input type="text" id="mobileSearchInput" placeholder="Search compounds..." />
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+        </li>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="index.html#why">Why TruPeps</a></li>
+        <li><a href="index.html#how">How It Works</a></li>
+        <li><a href="index.html#reviews">Reviews</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-search-wrap">
+        <input type="text" id="navSearchInput" placeholder="Search compounds..." />
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <div class="auth-header-wrapper" id="authHeaderWrapper">
+        <!-- Dynamically rendered by orders.js -->
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN DEDICATED ORDERS CONTENT -->
+  <main style="padding-top: 160px; padding-bottom: 80px; min-height: 75vh;">
+    <div class="orders-view-container">
+      <div class="orders-header">
+        <a href="index.html" class="btn btn-ghost" style="gap: 8px; display: inline-flex; align-items: center; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 600;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 16px; height: 16px;"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Catalog
+        </a>
+        <h1 class="orders-title">Placed Orders History</h1>
+        <p class="orders-subtitle">Real-time ledger of authorized laboratory compound orders</p>
+      </div>
+
+      <!-- Placed Orders Stats Dashboard -->
+      <div class="orders-stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Placed Orders</span>
+          <h2 class="stat-value" id="statsTotalOrders">0</h2>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Volume Spent</span>
+          <h2 class="stat-value" id="statsTotalSpent" style="color: var(--blue-light);">$0.00 <span style="font-size: 13px; font-weight: 500;">USD</span></h2>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Verification Status</span>
+          <h2 class="stat-value" style="color: #28c864; font-size: 18px; font-weight: 700; margin-top: 4px;">🔬 Active Lab Account</h2>
+        </div>
+      </div>
+
+      <!-- Placed Orders List Ledger -->
+      <div id="ordersListContainer" style="margin-top: 12px;">
+        <!-- Rendered dynamically by orders.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom: 16px; justify-content: center;">
+          <img src="images/logo.png?v=6" alt="TruPeps Logo" class="footer-logo" style="height: 72px; width: auto; object-fit: contain; margin-bottom: 0;" />
+        </div>
+        <p class="footer-tagline">Premium peptides. Verified purity. Every time.</p>
+        <p class="footer-disclaimer">All products sold by TruPeps (TruPeps) are intended for laboratory research use only. Not for human or veterinary consumption. Not evaluated by the FDA.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <p>© 2026 TruPeps (TruPeps). All rights reserved. | For Research Use Only.</p>
+        <p style="margin: 0;"><a href="admin-tracking.html" class="footer-admin-link" style="color: var(--text-muted); text-decoration: none; font-size: 11px; transition: color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color='var(--text-muted)'">🔬 TruPeps Admin Portal</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="orders.js"></script>
+</body>
+</html>

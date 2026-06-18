@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruPeps | Premium Research Compounds</title>
+  <meta name="description" content="TruPeps (TruPeps) delivers elite, research-grade peptides with verified purity and third-party COAs. Engineered for performance, trusted by researchers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2.2" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span class="announcement-message">🧪 ORDERS OVER $100 INCLUDE FREE SHIPPING · 3RD-PARTY TESTED 99%+ PURITY · FAST DISPATCH · &nbsp;</span>
+      <span class="announcement-message">🧪 ORDERS OVER $100 INCLUDE FREE SHIPPING · 3RD-PARTY TESTED 99%+ PURITY · FAST DISPATCH · &nbsp;</span>
+      <span class="announcement-message">🧪 ORDERS OVER $100 INCLUDE FREE SHIPPING · 3RD-PARTY TESTED 99%+ PURITY · FAST DISPATCH · &nbsp;</span>
+      <span class="announcement-message">🧪 ORDERS OVER $100 INCLUDE FREE SHIPPING · 3RD-PARTY TESTED 99%+ PURITY · FAST DISPATCH · &nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Referral Banner (Hidden by default, shown via JS if query param is set) -->
+  <div class="referral-banner hidden" id="referralBanner">
+    <div class="referral-banner-inner">
+      <span class="referral-banner-text">🧬 Active Partner Discount: <strong>10% Off</strong> applied via <strong id="referralCodeText"></strong> (<span id="referralOwnerText"></span>)</span>
+      <button class="referral-banner-close" id="closeReferralBannerBtn">×</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="logo.png?v=2" alt="TruPeps Logo" class="nav-logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li class="mobile-search-item">
+          <div class="mobile-search-wrap">
+            <input type="text" id="mobileSearchInput" placeholder="Search compounds..." />
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+        </li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#why">Why TruPeps</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-search-wrap">
+        <input type="text" id="navSearchInput" placeholder="Search compounds..." />
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <div class="cart-trigger" id="cartTrigger" aria-label="Open Cart">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </div>
+      <div class="auth-header-wrapper" id="authHeaderWrapper">
+        <button class="btn btn-ghost btn-sm" id="navLogInBtn" style="margin-right: 8px;">Log In</button>
+        <a href="#products" class="btn btn-sm btn-orange" id="navSignUpBtn">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="hero-center-logo-wrap" style="text-align: center; margin-bottom: 48px; animation: hero-logo-in 0.8s ease both;">
+        <img src="logo.png?v=2" alt="TruPeps Giant Logo" class="hero-giant-logo" style="display: block; margin: 0 auto; height: 250px; width: auto; object-fit: contain; filter: drop-shadow(0 12px 40px rgba(30, 111, 255, 0.35));" />
+      </div>
+      <div class="hero-grid hero-grid--centered">
+        <div class="hero-text-side">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Third-Party Tested · 99%+ Purity Guaranteed
+          </div>
+          <h1 class="hero-title">
+            Advanced Synthesis.<br />
+            <span class="gradient-text">Purity Uncompromised.</span>
+          </h1>
+          <p class="hero-sub">
+            TruPeps (TruPeps) delivers elite, research-grade compounds with verifiable purity, transparent sourcing, and certified COAs on every order. No compromises.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary" id="heroShopBtn">Explore Products</a>
+            <a href="#why" class="btn btn-ghost" id="heroLearnBtn">Learn More ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats-wrapper">
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">99%<sup>+</sup></span>
+            <span class="stat-label">Purity</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">3rd</span>
+            <span class="stat-label">Party Tested</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">48hr</span>
+            <span class="stat-label">Fast Shipping</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">10K<sup>+</sup></span>
+            <span class="stat-label">Researchers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Catalog</span>
+        <h2 class="section-title">Premium Peptides</h2>
+        <p class="section-sub">57 research-grade compounds. Every batch independently verified for purity with a published COA.</p>
+      </div>
+
+      <!-- PRODUCTS CONTAINER -->
+      <div class="products-catalog-container" style="position: relative;">
+        <div class="products-catalog-wrapper blur-locked" id="productsCatalogWrapper">
+          <!-- Category Filter Tabs -->
+          <div class="cat-tabs" id="catTabs">
+            <button class="cat-tab active" data-cat="all">In Stock (15)</button>
+            <button class="cat-tab" data-cat="peptides">Peptides</button>
+            <button class="cat-tab" data-cat="gh-glp">GH / GLP</button>
+            <button class="cat-tab" data-cat="cognitive">Cognitive</button>
+            <button class="cat-tab" data-cat="recovery">Recovery</button>
+            <button class="cat-tab" data-cat="supplements">Supplements</button>
+            <button class="cat-tab" data-cat="supplies">Supplies</button>
+            <button class="cat-tab" data-cat="outofstock" style="border-color: rgba(239, 68, 68, 0.25); color: rgba(255, 255, 255, 0.65);" onmouseover="this.style.borderColor='rgba(239, 68, 68, 0.6)'; this.style.color='#ef4444';" onmouseout="this.style.borderColor='rgba(239, 68, 68, 0.25)'; this.style.color='rgba(255, 255, 255, 0.65)';">Out of Stock (44)</button>
+          </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Peptides -->
+        <div class="product-card" data-cat="peptides" id="p-bpc157"><div class="product-img-wrap"><img src="logo.png" alt="BPC157 vial" class="product-img"></div><div class="product-badge">Best Seller</div><h3 class="product-name">BPC-157 5mg</h3><p class="product-desc">Body Protection Compound. Researched for tissue repair, gut health, and recovery acceleration.</p><div class="product-footer"><span class="product-price">From <strong>$14.99</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+        
+        <div class="product-card" data-cat="recovery" id="p-tb500bpc"><div class="product-img-wrap"><img src="logo.png" alt="p-tb500bpc vial" class="product-img"></div><h3 class="product-name">TB-500 / BPC-157 10mg</h3><p class="product-desc">Powerful recovery blend combining TB-500 and BPC-157 for synergistic tissue repair support.</p><div class="product-footer"><span class="product-price">From <strong>$32.99</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+        
+        <div class="product-card" data-cat="gh-glp" id="p-glp2"><div class="product-img-wrap"><img src="logo.png" alt="GLP2-TR vial" class="product-img"></div><h3 class="product-name">GLP2-TR (Tirzepatide 30mg)</h3><p class="product-desc">Tirzepatide formulation researched for GIP and GLP-1 receptor agonist activity.</p><div class="product-footer"><span class="product-price">From <strong>$150.00</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+        
+        <div class="product-card" data-cat="peptides" id="p-kpv"><div class="product-img-wrap"><img src="logo.png" alt="KPV vial" class="product-img"></div><h3 class="product-name">KPV 5mg</h3><p class="product-desc">Alpha-MSH derived tri-peptide studied for anti-inflammatory and gut mucosal protection.</p><div class="product-footer"><span class="product-price">From <strong>$27.00</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+        
+        <div class="product-card" data-cat="cognitive" id="p-semax"><div class="product-img-wrap"><img src="logo.png" alt="SEMAX vial" class="product-img"></div><h3 class="product-name">Semax 5mg</h3><p class="product-desc">Synthetic ACTH analogue studied for cognitive enhancement, neuroprotection, and focus.</p><div class="product-footer"><span class="product-price">From <strong>$26.99</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+        
+        <div class="product-card" data-cat="cognitive" id="p-selank"><div class="product-img-wrap"><img src="logo.png" alt="Selank vial" class="product-img"></div><h3 class="product-name">Selank 5mg</h3><p class="product-desc">Anxiolytic peptide studied for anxiety reduction, memory improvement, and immune modulation.</p><div class="product-footer"><span class="product-price">From <strong>$16.00</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+        
+        <div class="product-card" data-cat="supplements" id="p-nad"><div class="product-img-wrap"><img src="logo.png" alt="NAD vial" class="product-img"></div><h3 class="product-name">NAD+ 100mg</h3><p class="product-desc">Essential coenzyme studied for cellular energy production, DNA repair, and longevity pathways.</p><div class="product-footer"><span class="product-price">From <strong>$29.99</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+        
+        <div class="product-card" data-cat="supplies" id="p-bacwater1"><div class="product-img-wrap"><img src="logo.png" alt="Bacteriostatic Water (Bio) vial" class="product-img"></div><h3 class="product-name">Bacteriostatic Water (Bio)</h3><p class="product-desc">Sterile 0.9% benzyl alcohol water for peptide reconstitution. Bio Water brand. 30mL vial.</p><div class="product-footer"><span class="product-price">From <strong>$14.99</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+        
+        <div class="product-card" data-cat="supplies" id="p-bacwater2"><div class="product-img-wrap"><img src="logo.png" alt="Bacteriostatic Water (Hospira) vial" class="product-img"></div><h3 class="product-name">Bacteriostatic Water (Hospira)</h3><p class="product-desc">Hospira-brand sterile bacteriostatic water for safe peptide reconstitution in research settings.</p><div class="product-footer"><span class="product-price">From <strong>$17.99</strong></span><a href="#" class="btn btn-sm btn-orange">View Details</a></div></div>
+        
+      </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+  <!-- WHY TruPeps -->
+  <section class="section section-dark" id="why">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Us</span>
+        <h2 class="section-title">The TruPeps Difference</h2>
+        <p class="section-sub">We built TruPeps because the market was full of question marks. We're the answer.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" id="feature-purity">
+          <div class="feature-icon feature-icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Verified Purity</h3>
+          <p>Every batch is independently tested at a third-party laboratory. We publish the COA so you can see exactly what you're getting, every time.</p>
+        </div>
+        <div class="feature-card" id="feature-transparent">
+          <div class="feature-icon feature-icon--orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>Full Transparency</h3>
+          <p>We tell you where your peptides are synthesized, who tests them, and what the results are. No black boxes, no mystery suppliers.</p>
+        </div>
+        <div class="feature-card" id="feature-shipping">
+          <div class="feature-icon feature-icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="1"/><circle cx="12" cy="21" r="1"/><circle cx="20" cy="21" r="1"/></svg>
+          </div>
+          <h3>Secure Shipping</h3>
+          <p>All orders are packaged and shipped securely with rapid dispatch to ensure the integrity of your compounds during transit.</p>
+        </div>
+        <div class="feature-card" id="feature-ruo">
+          <div class="feature-icon feature-icon--orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+          </div>
+          <h3>Research Use Only</h3>
+          <p>We operate fully within RUO compliance standards. Our peptides are sold strictly for laboratory and research purposes.</p>
+        </div>
+        <div class="feature-card" id="feature-support">
+          <div class="feature-icon feature-icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Expert Support</h3>
+          <p>Our team is available to answer questions about compounds, COAs, and ordering. Real people, real responses within hours.</p>
+        </div>
+        <div class="feature-card" id="feature-satisfaction">
+          <div class="feature-icon feature-icon--orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Satisfaction Guarantee</h3>
+          <p>If your order arrives compromised or fails third-party verification, we'll replace it. No questions asked. That's the TruPeps promise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Process</span>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">From lab to your door, every step is quality controlled.</p>
+      </div>
+      <div class="steps">
+        <div class="step" id="step1">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Browse & Select</h3>
+            <p>Choose from our catalog of 30+ premium research peptides. Filter by research area, purity grade, or compound type.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" id="step2">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>We Verify</h3>
+            <p>Before shipping, every batch is cross-checked against its third-party Certificate of Analysis for purity and identity.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" id="step3">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Rapid Delivery</h3>
+            <p>Your order is packed securely and shipped discreetly within 48 hours. Tracking provided at every step.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" id="step4">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Research with Confidence</h3>
+            <p>Your COA arrives with your order. You know exactly what you have. Pure, verified, and ready for your research.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section section-dark" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Testimonials</span>
+        <h2 class="section-title">Trusted by Researchers</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card" id="review1">
+          <div class="stars">★★★★★</div>
+          <p>"Finally a vendor that actually publishes their COAs without me having to beg for them. The BPC-157 purity was 99.4% exactly as listed. Reordering immediately."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">MR</div>
+            <div>
+              <strong>Marcus R.</strong>
+              <span>Independent Researcher</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card review-card--featured" id="review2">
+          <div class="stars">★★★★★</div>
+          <p>"I've ordered from 6 different vendors over the past two years. TruPeps is the only one where I feel like I actually know what I'm getting. The transparency is unmatched in this space."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">SK</div>
+            <div>
+              <strong>Dr. Sarah K.</strong>
+              <span>Biochemistry Lab, University Researcher</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card" id="review3">
+          <div class="stars">★★★★★</div>
+          <p>"Shipping was fast, the packaging was pristine and secure, and the COA matched exactly what the product page showed. This is what the industry should look like."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">JT</div>
+            <div>
+              <strong>James T.</strong>
+              <span>Performance Research Consultant</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Common Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item" id="faq1">
+          <button class="faq-q" aria-expanded="false">Are TruPeps products safe for human consumption?</button>
+          <div class="faq-a">
+            <p>No. All TruPeps products are sold strictly for laboratory and in-vitro research use only. They are not approved by the FDA for human or veterinary use, and are not intended to diagnose, treat, cure, or prevent any disease.</p>
+          </div>
+        </div>
+        <div class="faq-item" id="faq2">
+          <button class="faq-q" aria-expanded="false">Where can I find Certificates of Analysis (COAs)?</button>
+          <div class="faq-a">
+            <p>Every product page includes a downloadable COA from our third-party testing lab. You can also request the most recent batch COA at any time by contacting our support team.</p>
+          </div>
+        </div>
+        <div class="faq-item" id="faq3">
+          <button class="faq-q" aria-expanded="false">How should peptides be stored?</button>
+          <div class="faq-a">
+            <p>We recommend storing received peptides in a freezer (-20°C) to protect their long-term stability until they are reconstituted and used in your laboratory research.</p>
+          </div>
+        </div>
+        <div class="faq-item" id="faq4">
+          <button class="faq-q" aria-expanded="false">How long does shipping take?</button>
+          <div class="faq-a">
+            <p>Domestic orders typically ship within 24-48 hours of payment processing. Standard shipping takes 3-5 business days. Expedited 2-day options are also available at checkout.</p>
+          </div>
+        </div>
+        <div class="faq-item" id="faq5">
+          <button class="faq-q" aria-expanded="false">Do you offer bulk or wholesale pricing?</button>
+          <div class="faq-a">
+            <p>Yes! We offer tiered volume discounts for qualified research institutions and licensed labs. Contact us directly for a custom wholesale quote.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner" id="ctaBanner">
+    <div class="container cta-banner-inner">
+      <div>
+        <h2>Ready to Research Smarter?</h2>
+        <p>Join 10,000+ researchers who trust TruPeps (TruPeps) for verified, premium-grade peptides.</p>
+      </div>
+      <a href="#products" class="btn btn-primary btn-lg" id="ctaShopBtn">Shop Now →</a>
+    </div>
+  </section>
+
+  <!-- PRODUCT SUGGESTIONS SECTION -->
+  <section class="suggestions-section" id="suggestionsSection">
+    <div class="container">
+      <div class="suggestions-card">
+        <div class="suggestions-header">
+          <span class="suggestions-badge">🧬 Pipeline Suggestions</span>
+          <h2>Request a Product or Suggestion</h2>
+          <p>Looking for a specific research compound or want to suggest a feature? Submit your request below to send it directly to our product pipeline team.</p>
+        </div>
+        <form id="suggestionsForm" class="suggestions-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="suggestionName">Researcher Name</label>
+              <input type="text" id="suggestionName" required placeholder="Dr. Alexis Vance">
+            </div>
+            <div class="form-group">
+              <label for="suggestionEmail">Research Email Address</label>
+              <input type="email" id="suggestionEmail" required placeholder="researcher@lab.org">
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 15px;">
+            <label for="suggestionSubject">Request Subject</label>
+            <input type="text" id="suggestionSubject" required placeholder="e.g., Retatrutide 20mg vial request">
+          </div>
+          <div class="form-group" style="margin-top: 15px;">
+            <label for="suggestionMessage">Detailed Requirements / Message</label>
+            <textarea id="suggestionMessage" required rows="4" placeholder="Specify purity specs, concentration, quantity, or suggestions..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" id="submitSuggestionBtn" style="margin-top: 20px; width: 100%; display: flex; justify-content: center;">Submit Request</button>
+          <div id="suggestionStatusMsg" class="suggestion-status-msg" style="display: none; margin-top: 15px; padding: 12px; border-radius: 8px; font-size: 14px; text-align: center;"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom: 16px; justify-content: center;">
+          <img src="logo.png?v=2" alt="TruPeps Logo" class="footer-logo" style="height: 72px; width: auto; object-fit: contain; margin-bottom: 0;" />
+        </div>
+        <p class="footer-tagline">Premium peptides. Verified purity. Every time.</p>
+        <p class="footer-disclaimer">All products sold by TruPeps (TruPeps) are intended for laboratory research use only. Not for human or veterinary consumption. Not evaluated by the FDA.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <p>© 2026 TruPeps (TruPeps). All rights reserved. | For Research Use Only.</p>
+        <p style="margin: 0;"><a href="admin-tracking.html" class="footer-admin-link" style="color: var(--text-muted); text-decoration: none; font-size: 11px; transition: color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color='var(--text-muted)'">🔬 TruPeps Admin Portal</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SIDE CART PANEL -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+      <h3>Your Research Cart</h3>
+      <button class="cart-panel-close" id="cartCloseBtn">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Dynamic cart items will load here -->
+      <div class="cart-empty-message">Your cart is currently empty.</div>
+    </div>
+    <div class="cart-panel-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <div class="cart-summary-disclaimer">
+        * Secure laboratory packaging included. Strict compliance RUO standards apply.
+      </div>
+      <button class="btn btn-primary w-100" id="cartCheckoutBtn" disabled>Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay" id="productModalOverlay">
+    <div class="modal-box" id="productModalBox">
+      <button class="modal-close" id="productModalCloseBtn">×</button>
+      <div class="modal-body-content">
+        <div class="modal-prod-grid">
+          <div class="modal-prod-visual">
+            <div class="modal-img-wrap" id="modalProductImgWrap">
+              <!-- Vial photo dynamically loaded here -->
+            </div>
+            <div class="coa-verif-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 11 13 15 9"/></svg>
+              99.8% Purity Lab-Certified
+            </div>
+          </div>
+          <div class="modal-prod-details">
+            <span class="modal-tag">Research Formulation</span>
+            <h2 id="modalProductName" class="modal-title">Compound Name</h2>
+            <div class="modal-price" id="modalProductPrice">$0.00</div>
+            <p id="modalProductDesc" class="modal-desc">Detailed biological chemical description goes here.</p>
+            
+            <div class="spec-list">
+              <div class="spec-item"><strong>CAS Number:</strong> <span id="modalCasNum">Pending synthesis specs</span></div>
+              <div class="spec-item"><strong>Format:</strong> Lyophilized Solid / White Cake</div>
+              <div class="spec-item"><strong>Reconstitution:</strong> Recommended 2.5ml Bac Water</div>
+              <div class="spec-item"><strong>Storage:</strong> Store desiccated at -20°C</div>
+            </div>
+
+            <div class="qty-selector-wrap">
+              <label for="modalQty">Quantity:</label>
+              <div class="qty-ctrl">
+                <button type="button" id="qtyMinus">-</button>
+                <input type="number" id="modalQty" value="1" min="1" max="99">
+                <button type="button" id="qtyPlus">+</button>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button class="btn btn-primary" id="modalAddToCartBtn">Add to Research Order</button>
+              <a href="#" class="btn btn-ghost" id="modalViewCoaBtn" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Download Purity Report (COA)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModalOverlay">
+    <div class="modal-box modal-box--checkout" id="checkoutModalBox">
+      <button class="modal-close" id="checkoutModalCloseBtn">×</button>
+      
+      <!-- Checkout Form Stage -->
+      <div id="checkoutFormStage">
+        <h2 class="modal-title text-center">Secure Checkout</h2>
+        <p class="text-muted text-center" style="margin-top: -8px; margin-bottom: 24px; font-size:14px;">Verify purchase authorization and shipping details</p>
+        
+        <form id="checkoutForm" onsubmit="event.preventDefault();">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="checkoutName" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label>Referral / Coupon Code</label>
+              <input type="text" id="couponCode" placeholder="ENTER CODE" style="text-transform: uppercase;">
+              <div id="couponMessage" class="coupon-status-msg" style="display: none; margin-top: 4px; font-size: 12px;"></div>
+            </div>
+            <div id="shippingAddressFields" style="display: contents;">
+              <div class="form-group col-span-2">
+                <label>Shipping Address</label>
+                <input type="text" id="checkoutAddress" required placeholder="123 Research Parkway">
+              </div>
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" id="checkoutCity" required placeholder="Chicago">
+              </div>
+              <div class="form-group">
+                <label>State & Zip Code</label>
+                <input type="text" id="checkoutStateZip" required placeholder="IL, 60611">
+              </div>
+            </div>
+            <div class="form-group col-span-2">
+              <label>Email Address (For COA delivery)</label>
+              <input type="email" id="checkoutEmail" required placeholder="researcher@lab.org">
+            </div>
+          </div>
+
+          <!-- Shipping & Discount Options -->
+          <div class="checkout-summary-section">
+            <h3 class="checkout-section-title">Shipping Method</h3>
+            
+            <div class="shipping-options-grid">
+              <label class="shipping-option-card" id="shipStandardCard">
+                <input type="radio" name="shippingMethod" id="shipStandard" value="standard" checked>
+                <div class="shipping-option-info">
+                  <span class="shipping-option-name">Standard Shipping</span>
+                  <span id="standardShipPrice" class="shipping-option-desc">Calculated...</span>
+                </div>
+              </label>
+              <label class="shipping-option-card" id="shipExpeditedCard">
+                <input type="radio" name="shippingMethod" id="shipExpedited" value="expedited">
+                <div class="shipping-option-info">
+                  <span class="shipping-option-name">Expedited Shipping</span>
+                  <span class="shipping-option-desc text-blue" style="font-weight: 600;">$15.00</span>
+                </div>
+              </label>
+              <label class="shipping-option-card" id="shipPickupCard">
+                <input type="radio" name="shippingMethod" id="shipPickup" value="pickup">
+                <div class="shipping-option-info">
+                  <span class="shipping-option-name">Local Pick Up</span>
+                  <span class="shipping-option-desc text-green" style="font-weight: 600; color: #00D632;">Free</span>
+                </div>
+              </label>
+            </div>
+
+
+
+            <!-- Price Breakdown Ledger -->
+            <div class="checkout-price-ledger">
+              <div class="ledger-row">
+                <span class="ledger-label">Cart Subtotal:</span>
+                <span id="checkoutSubtotal" class="ledger-val">$0.00</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Shipping:</span>
+                <span id="checkoutShipping" class="ledger-val">$0.00</span>
+              </div>
+              <div id="checkoutDiscountRow" class="ledger-row text-green" style="display: none;">
+                <span class="ledger-label">Discount (<span id="couponCodeName"></span>):</span>
+                <span id="checkoutDiscount" class="ledger-val">-$0.00</span>
+              </div>
+              <div class="ledger-row ledger-total">
+                <span class="ledger-label">Grand Total:</span>
+                <span id="checkoutGrandTotal" class="ledger-val">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ruo-certify-box">
+            <label class="checkbox-container">
+              <input type="checkbox" id="certifyRUO" required>
+              <span class="checkmark"></span>
+              <strong>I Certify under penalty of perjury:</strong> These compounds will be used strictly for in-vitro/laboratory scientific research use only. They are not intended for human consumption or diagnostic procedures.
+            </label>
+          </div>
+
+          <div class="checkout-actions">
+            <button type="submit" class="btn btn-primary btn-lg w-100" id="submitSecureCheckout">Proceed to Secure Payment</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Checkout Payment Stage (USDC on Polygon) -->
+      <div id="checkoutCryptoStage" class="hidden">
+        <h2 class="modal-title text-center" style="margin-bottom: 6px;">Complete Payment</h2>
+        <p class="text-muted text-center" style="font-size:14px; margin-top: -6px; margin-bottom: 20px;">Send exact amount in <strong style="color: var(--blue-light);">USDC on Polygon (PoS)</strong> network</p>
+
+        <!-- Payment Total Box -->
+        <div style="background: rgba(30, 111, 255, 0.07); border: 1.5px solid rgba(30, 111, 255, 0.25); border-radius: 14px; padding: 22px; text-align: center; margin-bottom: 20px;">
+          <span style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 1px;">Amount Due</span>
+          <h1 id="cryptoTotalAmount" style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 800; color: var(--white); margin: 6px 0 4px;">$0.00 <span style="font-size: 18px; color: var(--blue-light); font-weight: 600;">USDC</span></h1>
+          <p style="font-size: 12px; color: var(--text-muted); margin: 0;">on Polygon (MATIC) Network</p>
+        </div>
+
+        <!-- Network Badge -->
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 18px;">
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #8247E5; box-shadow: 0 0 10px #8247E5;"></div>
+          <span style="font-size: 12px; font-weight: 700; color: #a078f0; text-transform: uppercase; letter-spacing: 0.5px;">Polygon (MATIC) · ERC-20 USDC Only</span>
+        </div>
+
+        <!-- Wallet Address Copy -->
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-weight: 600;">USDC Wallet Address</span>
+            <span style="color: #8247E5; font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(130,71,229,0.12); padding: 2px 8px; border-radius: 4px;">Polygon</span>
+          </label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="cryptoWalletAddress" readonly value="0x04246fEEDAaA8d4A6ae1dFa844954958eA4018E9" style="flex: 1; font-family: monospace; font-size: 11px; background: var(--dark-1); color: var(--white); padding: 14px; border: 1.5px solid rgba(130,71,229,0.35); border-radius: 8px; text-align: center; letter-spacing: 0.5px;" onclick="this.select();">
+            <button type="button" class="btn btn-ghost" id="copyWalletBtn" style="padding: 0 16px; font-size: 13px; border-radius: 8px; white-space: nowrap;">Copy</button>
+          </div>
+        </div>
+
+        <!-- Important Notice -->
+        <div style="background: rgba(255, 159, 0, 0.06); border: 1px solid rgba(255, 159, 0, 0.2); border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; display: flex; gap: 10px; align-items: flex-start;">
+          <span style="font-size: 16px; flex-shrink: 0;">⚠️</span>
+          <p style="font-size: 12px; color: var(--text-muted); margin: 0; line-height: 1.6;">
+            <strong style="color: #ffb347;">Important:</strong> Only send <strong>USDC</strong> on the <strong>Polygon (PoS)</strong> network. Sending any other token or using a different network will result in permanent loss of funds.
+          </p>
+        </div>
+
+        <!-- Payment Status -->
+        <div style="display: flex; align-items: center; justify-content: center; gap: 12px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+          <div class="crypto-pulse-spinner" id="cryptoSpinner" style="width: 10px; height: 10px; border-radius: 50%; background: var(--blue-light); box-shadow: 0 0 12px var(--blue-light);"></div>
+          <span style="font-size: 13px; font-weight: 500; color: var(--text-muted);" id="cryptoStatusText">Copy wallet address, send exact USDC amount, then confirm below</span>
+        </div>
+
+        <div class="checkout-actions" style="display: flex; gap: 12px;">
+          <button type="button" class="btn btn-ghost w-50" id="backToDetailsBtn" style="border-radius: 8px; justify-content: center;">Back</button>
+          <button type="button" class="btn btn-primary w-50" id="verifyCryptoBtn" style="border-radius: 8px; justify-content: center;">Confirm Payment Sent</button>
+        </div>
+      </div>
+
+      <!-- Checkout Success Stage -->
+      <div id="checkoutSuccessStage" class="hidden">
+        <div class="success-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h2 class="modal-title text-center">Order Placed Successfully</h2>
+        <p class="text-center" style="color:var(--blue-light); font-weight:600; margin-bottom: 16px;">Order Ref: #TruPeps-9824</p>
+        <p class="text-muted text-center" style="font-size:14px; max-width:440px; margin: 0 auto 24px;">
+          Your research compounds have been registered for rapid secure shipping. A copy of the Certificates of Analysis (COAs) and tracking info will be sent to your email address shortly.
+        </p>
+        <button class="btn btn-ghost" id="successCloseBtn" style="margin: 0 auto; display: block;">Return to Catalog</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Authorized Researcher Gate Overlay (Global Viewport Level) -->
+  <div class="auth-gate-overlay" id="authGateOverlay">
+    <div class="auth-gate-box" style="position: relative;">
+      <!-- Exit/Close Button -->
+      <button class="auth-gate-close" id="authGateCloseBtn" aria-label="Close" style="position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 24px; color: var(--text-muted); cursor: pointer; line-height: 1; transition: color 0.2s;">&times;</button>
+      
+      <div class="auth-lock-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h3>Authorized Access Required</h3>
+      <p style="margin-bottom: 16px;">Independent researcher verification required for catalog and pricing access.</p>
+      
+      <div class="auth-tabs" style="margin-bottom: 16px;">
+        <button class="auth-tab active" id="authTabSignUp">Register</button>
+        <button class="auth-tab" id="authTabSignIn">Sign In</button>
+      </div>
+
+      <form id="authGateForm" onsubmit="event.preventDefault();">
+        <!-- Register Only Fields -->
+        <div class="auth-register-fields" id="authRegisterFields">
+          <div class="form-row-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+            <div class="form-group">
+              <label for="authFirstName">First Name</label>
+              <input type="text" id="authFirstName" placeholder="John">
+            </div>
+            <div class="form-group">
+              <label for="authLastName">Last Name</label>
+              <input type="text" id="authLastName" placeholder="Doe">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="authAddress">Shipping / Lab Address</label>
+            <input type="text" id="authAddress" placeholder="123 Science Pkwy, Ste 100">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Research Email Address</label>
+          <input type="email" id="authEmail" required placeholder="researcher@lab.org">
+        </div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label for="authPassword">Access Password</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="authGateSubmitBtn" style="margin-top: 16px;">Grant Catalog Access</button>
+        <button type="button" class="btn btn-ghost w-100" id="authGateFormCloseBtn" style="margin-top: 8px; border: 1.5px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02); color: var(--white); font-weight: 600;">Close &amp; Browse Catalog</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js?v=2.2"></script>
+</body>
+</html>
+

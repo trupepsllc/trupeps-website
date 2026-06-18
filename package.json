@@ -1,0 +1,13 @@
+{
+  "name": "trupeps-website",
+  "version": "1.0.0",
+  "description": "TruPeps Research Peptides — full stack site",
+  "private": true,
+  "engines": {
+    "node": "18.x"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "coinbase-commerce-node": "^1.0.4"
+  }
+}
